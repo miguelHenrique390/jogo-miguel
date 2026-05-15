@@ -17,6 +17,7 @@ const somErro = new Audio('sons/erro.mp3')
 async function iniciarJogo(event) {
     if (event.key == "Enter") {
         const nickname = document.getElementById('nickname-input').value
+        const dificuldade = document.getElementById('dificuldade').value
 
         if (!nickname) {
             alert('preencha o seu nome')
@@ -28,7 +29,8 @@ async function iniciarJogo(event) {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nickname: nickname })
+                body: JSON.stringify({ nickname: nickname, nivel: dificuldade })
+
             }
         );
 
@@ -42,6 +44,8 @@ async function iniciarJogo(event) {
         setupContainer.classList.add('hidden')
         gameContainer.classList.remove('hidden')
         document.getElementById('player-display').innerText = data.mensagem
+        document.getElementById('dificuldade-escolhida').innerText = (` dificuldade: ${data.nivel}`)
+
 
         buscarPalavra()
     }
@@ -66,6 +70,8 @@ async function buscarPalavra() {
         span.id = `slot-${i}`
         wordDisplay.appendChild(span)//adiciona dentro da div
     }
+
+    document.getElementById('dica').innerText = data.dica
 
 
 
@@ -108,10 +114,19 @@ async function tentarLetra() {
             errorCount.innerText = data.erros_atuais
             gameMessage.innerText = data.mensagem
 
+
+
+              if (data.status_jogo != 'Jogando!'){
+                resetBtn.classList.remove('hidden')
+              }
+
             //se terminar o jogo
             if (data.status_jogo == 'Derrota') {
                 gameMessage.style.color = 'white'
                 document.body.style.background = 'red'
+                document.getElementById('palavra-derrota').innerText = `A palavra era: ${data.palavra}`
+
+
             } else {
                 gameMessage.style.color = 'white'
                 document.body.style.background = 'green'
