@@ -1,0 +1,205 @@
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* FUNDO */
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    overflow: hidden;
+}
+
+/* CONTAINER PRINCIPAL */
+.container{
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+
+    width: 90%;
+    max-width: 500px;
+
+    padding: 40px;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+
+    animation: aparecer 1s ease;
+}
+
+/* TÍTULO */
+h1{
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* SUBTÍTULO */
+h2{
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+input{
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    outline: none;
+
+    font-size: 1rem;
+    text-align: center;
+
+    margin-top: 15px;
+
+    background: rgba(255,255,255,0.9);
+
+    transition: 0.3s;
+}
+
+input:focus{
+    transform: scale(1.05);
+
+    box-shadow: 0 0 15px #fff;
+}
+
+/* LETRAS DA PALAVRA */
+.word-slots{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+/* CADA LETRA */
+.word-slots span{
+    width: 60px;
+    height: 60px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 2rem;
+    font-weight: bold;
+
+    color: #2575fc;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    transition: 0.3s;
+}
+
+/* ANIMAÇÃO AO PASSAR O MOUSE */
+.word-slots span:hover{
+    transform: translateY(-5px) rotate(3deg);
+
+    background: #ffe600;
+    color: #000;
+}
+
+/* STATUS */
+.status-info{
+    margin-top: 20px;
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* MENSAGEM */
+#game-message{
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* BOTÃO */
+button{
+    margin-top: 25px;
+
+    padding: 15px 25px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #ffe600;
+    color: #000;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.1);
+
+    background: #fff;
+    box-shadow: 0 0 15px #fff;
+}
+
+/* ESCONDER ELEMENTOS */
+.hidden{
+    display: none;
+}
+
+/* ANIMAÇÃO */
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px){
+
+    h1{
+        font-size: 2rem;
+    }
+
+    .word-slots span{
+        width: 50px;
+        height: 50px;
+
+        font-size: 1.5rem;
+    }
+
+    .container{
+        padding: 25px;
+    }
+}
+
+.hidden { display: none; }
+
+input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
